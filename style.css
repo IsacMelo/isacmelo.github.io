@@ -1,0 +1,126 @@
+/* ===== Paleta oficial da Melo Visual (variáveis CSS) ===== */
+:root {
+    --vinho: #5A0F26;
+    --rosa: #B76E79;
+    --creme: #F5EFE6;
+    --preto: #0A0A0A;
+    --texto-suave: #5a4a4f;
+    --linha: #e2d6c8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Montserrat, Arial, sans-serif;
+    background: var(--creme);
+    color: var(--preto);
+}
+
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--rosa); outline-offset: 3px; }
+
+/* ===== Topo ===== */
+.topo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 64px;
+    border-bottom: 1px solid var(--linha);
+}
+.marca { font-weight: 500; font-size: 18px; letter-spacing: .14em; color: var(--vinho); }
+.menu { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; font-size: 14px; font-weight: 500; }
+
+/* ===== Botões ===== */
+.botao { font-size: 14px; font-weight: 600; padding: 16px 28px; display: inline-block; }
+.botao-cheio { background: var(--vinho); color: var(--creme); }
+.botao-vazado { border: 1px solid var(--vinho); color: var(--vinho); }
+.botao-creme { background: var(--creme); color: var(--vinho); }
+
+/* ===== Hero: texto de um lado, símbolo do outro ===== */
+.hero {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    min-height: 560px;
+}
+.hero-texto {
+    padding: 96px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+}
+.etiqueta { font-size: 13px; letter-spacing: .18em; color: var(--vinho); font-weight: 600; }
+.hero h1 { margin: 0; font-weight: 500; font-size: 56px; line-height: 1.1; }
+.apoio {
+    margin: 0;
+    max-width: 520px;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--texto-suave);
+}
+.acoes { display: flex; flex-wrap: wrap; gap: 16px; }
+
+.hero-simbolo {
+    background: var(--creme);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 360px;
+}
+.hero-simbolo svg { width: 240px; height: auto; }
+.traco-principal { fill: var(--vinho); }
+.traco-destaque { fill: var(--rosa); }
+
+/* ===== Serviços ===== */
+.servicos { padding: 96px 64px; }
+.servicos h2 { margin: 0 0 48px; font-weight: 500; font-size: 32px; color: var(--vinho); }
+.grade-servicos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px;
+}
+.servico { border-top: 2px solid var(--rosa); padding-top: 20px; }
+.servico .num { font-size: 13px; letter-spacing: .14em; color: var(--vinho); }
+.servico h3 { margin: 12px 0 8px; font-size: 18px; font-weight: 600; }
+.servico p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--texto-suave); }
+
+/* ===== Contato ===== */
+.contato {
+    background: var(--vinho);
+    color: var(--creme);
+    padding: 96px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: flex-start;
+}
+.contato h2 { margin: 0; font-weight: 500; font-size: 40px; line-height: 1.2; max-width: 720px; }
+.link-numero { margin: 0; font-size: 16px; color: #D9A3AB; text-decoration: underline;}
+.link-email { color: #D9A3AB; text-decoration: underline;}
+
+
+/* ===== Rodapé ===== */
+.rodape {
+    background: var(--preto);
+    color: var(--creme);
+    padding: 32px 64px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    font-size: 13px;
+}
+.marca-rodape { letter-spacing: .14em; }
+
+/* ===== Celular: menos espaço nas laterais ===== */
+@media (max-width: 600px) {
+    .topo, .servicos, .contato, .rodape { padding-left: 24px; padding-right: 24px; }
+    .hero-texto { padding: 56px 24px; }
+    .hero h1 { font-size: 38px; grid-template-columns: 1fr;}
+    .contato h2 { font-size: 30px; }
+}
